@@ -23,15 +23,19 @@ permissions:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        php_version: [8.2, 8.3, 8.4, 8.5, 8.6]
+        os: [ubuntu-latest]
 
     steps:
     - uses: actions/checkout@v4
 
-    - name: Setup PHP
+    - name: Setup PHP ${{ matrix.php_version }}
       uses: shivammathur/setup-php@v2
       with:
-        php-version: 8.2
+        php-version: ${{ matrix.php_version }}
 
     - name: Validate composer.json and composer.lock
       run: composer validate --strict
