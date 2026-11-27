@@ -13,7 +13,7 @@ The script uses the [Factorio Download API](https://wiki.factorio.com/Download_A
 
 * Linux x64 system
 * Factorio (headless, also x64)
-* PHP-CLI 7.4+
+* PHP-CLI 8.3-8.5
 
 ## Installation
 
