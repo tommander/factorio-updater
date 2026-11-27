@@ -3,7 +3,7 @@
     "description": "A simple update script for Factorio headless servers.",
     "type": "library",
     "require-dev": {
-        "vimeo/psalm": "^5.26",
+        "vimeo/psalm": "^6.0",
         "squizlabs/php_codesniffer": "^3.10",
         "phpunit/phpunit": "^10",
         "phpcompatibility/php-compatibility": "^9.3",
@@ -39,7 +39,7 @@
         "phpdocs": [
             "rm -rf docsrc/api/*",
             "touch docsrc/api/.gitkeep",
-            "@php vendor/bin/phpsphinx -i \"phpdoc/structure.xml\" -o \"docsrc/api\""
+            "@php vendor/bin/phpsphinx -i \"phpdoc/structujre.xml\" -o \"docsrc/api\""
         ],
         "sphinx": [
             "make clean",
