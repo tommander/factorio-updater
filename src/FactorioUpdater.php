@@ -17,93 +17,93 @@ namespace TMD\FactorioUpdater;
  *
  * The one and only entrypoint is the method "run". All other methods, properties or constants are meant to be used only from within the class. Everything is exposed just for the purpose of unit testing.
  */
-class FactorioUpdater
+final class FactorioUpdater
 {
 	/**
 	 * Link to the list of latest Factorio releases.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_LATEST = 'https://factorio.com/api/latest-releases';
+	public const string URL_LATEST = 'https://factorio.com/api/latest-releases';
 	/**
 	 * Mock of URL_LATEST for unit testing.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_LATEST_TEST = 'string:{"experimental":{"alpha":"1.1.1","demo":"1.1.1","expansion":"1.1.1","headless":"1.1.1"},"stable":{"alpha":"1.1.0","demo":"1.1.0","expansion":"1.1.0","headless":"1.1.0"}}';
+	public const string URL_LATEST_TEST = 'string:{"experimental":{"alpha":"1.1.1","demo":"1.1.1","expansion":"1.1.1","headless":"1.1.1"},"stable":{"alpha":"1.1.0","demo":"1.1.0","expansion":"1.1.0","headless":"1.1.0"}}';
 	/**
 	 * Link to the list of atomic upgrades of Factorio.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_AVAILABLE = 'https://updater.factorio.com/get-available-versions';
+	public const string URL_AVAILABLE = 'https://updater.factorio.com/get-available-versions';
 	/**
 	 * Mock of URL_AVAILABLE for unit testing.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_AVAILABLE_TEST = 'string:{"core-linux_headless64":[{"from":"1.0.0","to":"1.0.1"},{"from":"1.0.1","to":"1.1.0"},{"from":"1.0.1","to":"1.1.1"},{"from":"1.1.0","to":"1.1.1"},{"stable":"1.1.0"}]}';
+	public const string URL_AVAILABLE_TEST = 'string:{"core-linux_headless64":[{"from":"1.0.0","to":"1.0.1"},{"from":"1.0.1","to":"1.1.0"},{"from":"1.0.1","to":"1.1.1"},{"from":"1.1.0","to":"1.1.1"},{"stable":"1.1.0"}]}';
 	/**
 	 * Template link to the actual upgrade package link.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_UPDATE = 'https://updater.factorio.com/get-download-link?username=%1$s&token=%2$s&package=%3$s&from=%4$s&to=%5$s';
+	public const string URL_UPDATE = 'https://updater.factorio.com/get-download-link?username=%1$s&token=%2$s&package=%3$s&from=%4$s&to=%5$s';
 	/**
 	 * Mock of URL_UPDATE for unit testing.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_UPDATE_TEST = "string:[\"Version: %5\$s (build 1, linux64, headless)\\nVersion: 64\\nMap input version: 1.0.0-0\\nMap output version: 1.0.0-0\"]";
+	public const string URL_UPDATE_TEST = "string:[\"Version: %5\$s (build 1, linux64, headless)\\nVersion: 64\\nMap input version: 1.0.0-0\\nMap output version: 1.0.0-0\"]";
 	/**
 	 * An upgrade package link must start with this string.
 	 *
 	 * @var non-empty-string
 	 */
-	public const URL_DOWNLOAD_PREFIX = 'https://dl.factorio.com/';
+	public const string URL_DOWNLOAD_PREFIX = 'https://dl.factorio.com/';
 	/**
 	 * Regex for verifying Factorio version strings.
 	 *
 	 * @var non-empty-string
 	 */
-	public const FMT_VERSION = '/^\d+\.\d+\.\d+$/';
+	public const string FMT_VERSION = '/^\d+\.\d+\.\d+$/';
 	/**
 	 * Regex for verifying Factorio usernames.
 	 *
 	 * @var non-empty-string
 	 */
-	public const FMT_USERNAME = '/^[A-Za-z0-9_-]+$/';
+	public const string FMT_USERNAME = '/^[A-Za-z0-9_-]+$/';
 	/**
 	 * Regex for verifying Factorio tokens.
 	 *
 	 * @var non-empty-string
 	 */
-	public const FMT_TOKEN = '/^[0-9a-f]{30}$/';
+	public const string FMT_TOKEN = '/^[0-9a-f]{30}$/';
 	/**
 	 * Package name for atomic upgrades.
 	 *
 	 * @var non-empty-string
 	 */
-	public const OPT_PACKAGE = 'core-linux_headless64';
+	public const string OPT_PACKAGE = 'core-linux_headless64';
 	/**
 	 * Build name for Factorio.
 	 *
 	 * This allows the script to verify that the Factorio installation is not e.g. a normal installation which can be upgraded easily via GUI.
 	 *
 	 * @var non-empty-string */
-	public const OPT_BUILD = 'headless';
+	public const string OPT_BUILD = 'headless';
 	/**
 	 * Target system for Factorio.
 	 *
 	 * This is a secondary way to ensure a correct Factorio installation has been chosen; other systems do not support the headless build.
 	 *
 	 * @var non-empty-string */
-	public const OPT_DISTRO = 'linux64';
+	public const string OPT_DISTRO = 'linux64';
 	/**
 	 * A list of allowed stability flags.
 	 *
 	 * @var non-empty-string[] */
-	public const ARR_STABLE = ['stable', 'experimental'];
+	public const array ARR_STABLE = ['stable', 'experimental'];
 
 	/**
 	 * Current stability flag.
@@ -292,11 +292,11 @@ class FactorioUpdater
 	public function validateString(mixed $something, string $regex): string|false
 	{
 		if (!is_string($something)) {
-			$this->error(json_encode($something) . ' is not a string.');
+			$this->error((string) json_encode($something) . ' is not a string.');
 			return false;
 		}
 		if (preg_match($regex, $something) !== 1) {
-			$this->error(json_encode($something) . ' is not a valid string based on "' . $regex . '".');
+			$this->error((string) json_encode($something) . ' is not a valid string based on "' . $regex . '".');
 			return false;
 		}
 		return $something;
@@ -424,19 +424,19 @@ class FactorioUpdater
 		$url_latest = $custom_url ?? ($this->opt_test ? static::URL_LATEST_TEST : static::URL_LATEST);
 		$json_latest = $this->downloadJson($url_latest);
 		if (!is_array($json_latest)) {
-			$this->error(json_encode($json_latest) . ' is not an array.');
+			$this->error((string) json_encode($json_latest) . ' is not an array.');
 			return false;
 		}
 		if (!array_key_exists($this->opt_stable, $json_latest)) {
-			$this->error(json_encode($json_latest) . ' does not contain the key "' . $this->opt_stable . '".');
+			$this->error((string) json_encode($json_latest) . ' does not contain the key "' . $this->opt_stable . '".');
 			return false;
 		}
 		if (!is_array($json_latest[$this->opt_stable])) {
-			$this->error(json_encode($json_latest) . ' key "' . $this->opt_stable . '" is not an array.');
+			$this->error((string) json_encode($json_latest) . ' key "' . $this->opt_stable . '" is not an array.');
 			return false;
 		}
 		if (!array_key_exists(static::OPT_BUILD, $json_latest[$this->opt_stable])) {
-			$this->error(json_encode($json_latest) . ' key "' . $this->opt_stable . '" does not contain the key "' . static::OPT_BUILD . '".');
+			$this->error((string) json_encode($json_latest) . ' key "' . $this->opt_stable . '" does not contain the key "' . static::OPT_BUILD . '".');
 			return false;
 		}
 
@@ -535,15 +535,15 @@ class FactorioUpdater
 		$url_available = $custom_url ?? ($this->opt_test ? static::URL_AVAILABLE_TEST : static::URL_AVAILABLE);
 		$json_available = $this->downloadJson($url_available);
 		if (!is_array($json_available)) {
-			$this->error(json_encode($json_available) . ' is not an array.');
+			$this->error((string) json_encode($json_available) . ' is not an array.');
 			return false;
 		}
 		if (!array_key_exists(static::OPT_PACKAGE, $json_available)) {
-			$this->error(json_encode($json_available) . ' does not contain the key "' . static::OPT_PACKAGE . '".');
+			$this->error((string) json_encode($json_available) . ' does not contain the key "' . static::OPT_PACKAGE . '".');
 			return false;
 		}
 		if (!is_array($json_available[static::OPT_PACKAGE])) {
-			$this->error(json_encode($json_available) . ' key "' . static::OPT_PACKAGE . '" is not an array.');
+			$this->error((string) json_encode($json_available) . ' key "' . static::OPT_PACKAGE . '" is not an array.');
 			return false;
 		}
 
@@ -594,7 +594,7 @@ class FactorioUpdater
 		}
 
 		if (!$success) {
-			$this->error(json_encode($json_available) . ' key "' . static::OPT_PACKAGE . '" does not contain a sequence of updates from "' . $from_version . '" to "' . $to_version . '".');
+			$this->error((string) json_encode($json_available) . ' key "' . static::OPT_PACKAGE . '" does not contain a sequence of updates from "' . $from_version . '" to "' . $to_version . '".');
 			return false;
 		}
 
@@ -620,12 +620,12 @@ class FactorioUpdater
 			$update_url = sprintf($url_update, is_string($factorioUsername) ? $factorioUsername : '', is_string($factorioToken) ? $factorioToken : '', static::OPT_PACKAGE, $one_update['from'], $one_update['to']);
 			$update_link_json = $this->downloadJson($update_url, true);
 			if (!is_array($update_link_json) || count($update_link_json) === 0) {
-				$this->error('Update link is not a non-empty array.' . PHP_EOL . json_encode($update_link_json));
+				$this->error('Update link is not a non-empty array.' . PHP_EOL . (string) json_encode($update_link_json));
 				return false;
 			}
 			$download_link = $update_link_json[0];
 			if (!is_string($download_link)) {
-				$this->error('Update link\'s first item is not a string.' . PHP_EOL . json_encode($update_link_json));
+				$this->error('Update link\'s first item is not a string.' . PHP_EOL . (string) json_encode($update_link_json));
 				return false;
 			}
 
@@ -638,7 +638,7 @@ class FactorioUpdater
 				}
 				$update_bin = file_get_contents($download_link);
 				if (!is_string($update_bin)) {
-					$this->error('The downloaded update binary is not a string.' . PHP_EOL . json_encode($update_bin));
+					$this->error('The downloaded update binary is not a string.' . PHP_EOL . (string) json_encode($update_bin));
 					return false;
 				}
 

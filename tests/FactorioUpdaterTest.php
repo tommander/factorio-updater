@@ -14,15 +14,17 @@ use TMD\FactorioUpdater\FactorioUpdater;
 
 /** @psalm-suppress UnusedClass */
 #[CoversClass(FactorioUpdater::class)]
-class FactorioUpdaterTest extends TestCase
+final class FactorioUpdaterTest extends TestCase
 {
 	private ?FactorioUpdater $fu = null;
 
+	#[\Override]
 	protected function setUp(): void
 	{
 		$this->fu = new FactorioUpdater();
 	}
 
+	#[\Override]
 	protected function tearDown(): void
 	{
 		unset($this->fu);
